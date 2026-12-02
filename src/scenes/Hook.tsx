@@ -6,7 +6,7 @@ import {Btn, ErpShell} from '../ui/Erp';
 import {WinFrame} from '../ui/Frames';
 import {BANKS15, BankLogo, BrandLogo} from '../brand';
 
-const Sfx: React.FC<{at: number; s: string; v?: number}> = ({at, s, v = 0.6}) => (
+export const Sfx: React.FC<{at: number; s: string; v?: number}> = ({at, s, v = 0.6}) => (
 	<Sequence from={at} layout="none">
 		<Audio src={staticFile(`sfx/${s}.wav`)} volume={v} />
 	</Sequence>
@@ -49,7 +49,7 @@ export const ShotCover: React.FC<{warn: number; still?: boolean}> = ({warn, stil
 };
 
 /** A：客户在 IM 里问老板 */
-const ShotChat: React.FC<{L1: number}> = ({L1}) => {
+export const ShotChat: React.FC<{L1: number}> = ({L1}) => {
 	const f = useCurrentFrame();
 	const m1 = useSpring(4);
 	const m2 = useSpring(22);
@@ -98,7 +98,7 @@ const ShotChat: React.FC<{L1: number}> = ({L1}) => {
 };
 
 /** B1：企业网银 + U 盾 */
-const BANK_ROWS = [
+export const BANK_ROWS = [
 	['2026-11-20 09:12', '苏州恒力机械有限公司', '186,400.00', '', '货款'],
 	['2026-11-20 08:47', '国网江苏省电力有限公司', '', '23,871.45', '电费'],
 	['2026-11-19 16:30', '宁波东方轴承有限公司', '92,000.00', '', '预付款'],
@@ -106,7 +106,7 @@ const BANK_ROWS = [
 	['2026-11-19 11:26', '昆山华宇电子科技有限公司', '240,000.00', '', '尾款'],
 	['2026-11-18 17:55', '员工工资代发户', '', '412,630.00', '工资'],
 ];
-const ShotBank: React.FC<{dur: number}> = ({dur}) => {
+export const ShotBank: React.FC<{dur: number}> = ({dur}) => {
 	const f = useCurrentFrame();
 	const modal = useSpring(34);
 	const click = 26;
@@ -200,7 +200,7 @@ const ShotBank: React.FC<{dur: number}> = ({dur}) => {
 };
 
 /** B2：Excel 复制，ERP 里手工录入 */
-const ShotExcel: React.FC<{dur: number}> = ({dur}) => {
+export const ShotExcel: React.FC<{dur: number}> = ({dur}) => {
 	const f = useCurrentFrame();
 	const sel = Math.min(6, Math.floor(lerp(f, 4, 18, 0, 6, (x) => x)));
 	const erp = useSpring(16);
@@ -266,7 +266,7 @@ const ShotExcel: React.FC<{dur: number}> = ({dur}) => {
 };
 
 /** C：ERP 里「银行流水」——暂不支持 */
-const ShotEmpty: React.FC<{hi: number; no: number; dur: number}> = ({hi, no, dur}) => {
+export const ShotEmpty: React.FC<{hi: number; no: number; dur: number}> = ({hi, no, dur}) => {
 	const f = useCurrentFrame();
 	const stamp = useSpring(no, {damping: 11, stiffness: 220});
 	return (

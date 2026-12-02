@@ -6,8 +6,8 @@ import {BANKS15, BankLogo, BrandLogo, bank} from '../brand';
 /** 官方 logo。s=1 时宽 820px；light=浅底用彩色版，否则白色版 */
 export const Logo: React.FC<{s?: number; light?: boolean}> = ({s = 1, light}) => <BrandLogo w={820 * s} white={!light} />;
 
-const MODELS = ['GPT', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Kimi'];
-const BANKS = ['工商银行', '建设银行', '招商银行', '中国银行', '平安银行', ''];
+export const MODELS = ['GPT', 'Claude', 'Gemini', 'DeepSeek', 'Qwen', 'Kimi'];
+export const BANKS = ['工商银行', '建设银行', '招商银行', '中国银行', '平安银行', ''];
 
 export const Reveal: React.FC = () => {
 	const f = useCurrentFrame();

@@ -12,11 +12,11 @@ import {BankLogo, BrandLogo, bank} from '../brand';
  */
 
 // 文档里的签约 / 同步状态（/api/v2/customer/syncDataInfo）
-const STATUS = ['未签约', '签约中', '签约成功', '数据同步中', '数据同步完成'];
-const PICK = ['工商银行', '招商银行', '建设银行', '中国银行', '平安银行', '宁波银行'];
+export const STATUS = ['未签约', '签约中', '签约成功', '数据同步中', '数据同步完成'];
+export const PICK = ['工商银行', '招商银行', '建设银行', '中国银行', '平安银行', '宁波银行'];
 
 /** 银企通提供的授权页（自适应：电脑上是弹窗，手机上是整页），宽 724 */
-const SignPage: React.FC<{pick: number; auth: number; st: number}> = ({pick, auth, st}) => {
+export const SignPage: React.FC<{pick: number; auth: number; st: number}> = ({pick, auth, st}) => {
 	const f = useCurrentFrame();
 	return (
 		<div style={{padding: '18px 40px', fontFamily: FONT_UI, width: 724, boxSizing: 'border-box'}}>
@@ -63,26 +63,26 @@ const SignPage: React.FC<{pick: number; auth: number; st: number}> = ({pick, aut
 };
 
 // ── 电脑端：桌面版授权弹窗（左品牌引导 + 右选银行，ERP 坐标；内容区原点 216,94，尺寸 1384×906） ──
-const DW = 1000;
-const DH = 640;
-const DX = 216 + (1384 - DW) / 2; // 弹窗左上角（ERP 坐标）
-const DY = 94 + (906 - DH) / 2;
-const LP = 330; // 左侧品牌栏宽
-const RP = DW - LP;
-const PAD = 36;
-const TILE_W = (RP - PAD * 2 - 16 * 2) / 3;
-const TILE_H = 70;
-const GRID_Y = 196;
-const DESK_BANKS = ['工商银行', '招商银行', '建设银行', '中国银行', '平安银行', '宁波银行', '浦发银行', '中信银行', '兴业银行'];
-const tileAt = (i: number) => ({x: LP + PAD + (i % 3) * (TILE_W + 16), y: GRID_Y + Math.floor(i / 3) * (TILE_H + 14)});
-const FOOT_H = 96;
-const BTN = {w: 250, h: 54};
+export const DW = 1000;
+export const DH = 640;
+export const DX = 216 + (1384 - DW) / 2; // 弹窗左上角（ERP 坐标）
+export const DY = 94 + (906 - DH) / 2;
+export const LP = 330; // 左侧品牌栏宽
+export const RP = DW - LP;
+export const PAD = 36;
+export const TILE_W = (RP - PAD * 2 - 16 * 2) / 3;
+export const TILE_H = 70;
+export const GRID_Y = 196;
+export const DESK_BANKS = ['工商银行', '招商银行', '建设银行', '中国银行', '平安银行', '宁波银行', '浦发银行', '中信银行', '兴业银行'];
+export const tileAt = (i: number) => ({x: LP + PAD + (i % 3) * (TILE_W + 16), y: GRID_Y + Math.floor(i / 3) * (TILE_H + 14)});
+export const FOOT_H = 96;
+export const BTN = {w: 250, h: 54};
 // 点击位置（ERP 坐标）
-const D_PICK = {x: DX + tileAt(1).x + TILE_W / 2, y: DY + tileAt(1).y + TILE_H / 2};
-const D_AUTH = {x: DX + DW - PAD - BTN.w / 2, y: DY + DH - FOOT_H / 2};
-const PURPLE = '#6b4ce6';
+export const D_PICK = {x: DX + tileAt(1).x + TILE_W / 2, y: DY + tileAt(1).y + TILE_H / 2};
+export const D_AUTH = {x: DX + DW - PAD - BTN.w / 2, y: DY + DH - FOOT_H / 2};
+export const PURPLE = '#6b4ce6';
 
-const DeskSign: React.FC<{pick: number; auth: number; st: number}> = ({pick, auth, st}) => {
+export const DeskSign: React.FC<{pick: number; auth: number; st: number}> = ({pick, auth, st}) => {
 	const f = useCurrentFrame();
 	const picked = f >= pick;
 	const step = st >= 2 ? 3 : st >= 1 ? 2 : picked ? 1 : 0;
@@ -190,7 +190,7 @@ const DeskSign: React.FC<{pick: number; auth: number; st: number}> = ({pick, aut
 };
 
 /** 电脑端：系统里直接弹出的桌面授权弹窗（不是链接） */
-const PcSign: React.FC<{p: number; pick: number; auth: number; st: number}> = ({p, pick, auth, st}) => (
+export const PcSign: React.FC<{p: number; pick: number; auth: number; st: number}> = ({p, pick, auth, st}) => (
 	<>
 		<div style={{position: 'absolute', inset: 0, background: `rgba(15,18,30,${0.45 * p})`}} />
 		<div
@@ -213,7 +213,7 @@ const PcSign: React.FC<{p: number; pick: number; auth: number; st: number}> = ({
 );
 
 /** 云帆 ERP「银行流水」页 */
-const ErpView: React.FC<{click: number; st: number; rows: number; rowsAt: number; colHi?: (number | false)[]; modal?: React.ReactNode}> = ({click, st, rows, rowsAt, colHi, modal}) => {
+export const ErpView: React.FC<{click: number; st: number; rows: number; rowsAt: number; colHi?: (number | false)[]; modal?: React.ReactNode}> = ({click, st, rows, rowsAt, colHi, modal}) => {
 	const f = useCurrentFrame();
 	const synced = st >= 4;
 	return (
@@ -244,7 +244,7 @@ const ErpView: React.FC<{click: number; st: number; rows: number; rowsAt: number
 };
 
 /** 手机端：同一个 ERP 的移动版，点同一个按钮，授权页直接打开 */
-const PhoneErp: React.FC<{tap: number; pick: number; auth: number; st: number}> = ({tap, pick, auth, st}) => {
+export const PhoneErp: React.FC<{tap: number; pick: number; auth: number; st: number}> = ({tap, pick, auth, st}) => {
 	const f = useCurrentFrame();
 	const slide = lerp(f, tap + 3, tap + 15, 0, 1);
 	return (
@@ -284,9 +284,9 @@ const PhoneErp: React.FC<{tap: number; pick: number; auth: number; st: number}> 
 };
 
 // 手机里的点击位置（Phone 自然坐标：屏幕原点 18,18 + 状态栏 70）
-const PH = (x: number, y: number) => ({x: 18 + x, y: 88 + y});
+export const PH = (x: number, y: number) => ({x: 18 + x, y: 88 + y});
 
-const Tag: React.FC<{o: number; children: React.ReactNode; style?: React.CSSProperties; alt?: boolean}> = ({o, children, style, alt}) => (
+export const Tag: React.FC<{o: number; children: React.ReactNode; style?: React.CSSProperties; alt?: boolean}> = ({o, children, style, alt}) => (
 	<div style={{position: 'absolute', opacity: o, background: alt ? C.marker : C.ink, color: alt ? C.ink : C.marker, fontFamily: FONT_UI, fontSize: 38, fontWeight: 700, padding: '10px 20px', borderRadius: 12, lineHeight: 1.3, whiteSpace: 'nowrap', ...style}}>{children}</div>
 );
 

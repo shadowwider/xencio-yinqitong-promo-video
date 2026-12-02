@@ -3,10 +3,10 @@ import {Sequence, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, Icon, Marker, Paper, Pop, Sfx, lerp, useScene, useSpring} from '../lib';
 import {BANKS15, BankChip} from '../brand';
 
-const BANKS = BANKS15.map((b) => b.name);
+export const BANKS = BANKS15.map((b) => b.name);
 
 /** 1：一家一家银行 */
-const PartBanks: React.FC = () => {
+export const PartBanks: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<Paper>
@@ -34,13 +34,13 @@ const PartBanks: React.FC = () => {
 };
 
 /** 2：签协议、走审批、架前置机、拉专线 */
-const STEPS: [string, string, string][] = [
+export const STEPS: [string, string, string][] = [
 	['doc', '签协议', '商务谈判、合同盖章'],
 	['shield', '走审批', '银行总分行层层审批'],
 	['grid', '架前置机', '机房部署银企前置机'],
 	['link', '拉专线', '专线 / Host-to-Host 连接'],
 ];
-const PartSteps: React.FC<{at: number[]}> = ({at}) => (
+export const PartSteps: React.FC<{at: number[]}> = ({at}) => (
 	<Paper>
 		<div style={{position: 'absolute', top: 300, left: 0, right: 0, display: 'flex', justifyContent: 'center'}}>
 			<BankChip name="工商银行" style={{transform: 'scale(1.15)'}} />
@@ -68,7 +68,7 @@ const PartSteps: React.FC<{at: number[]}> = ({at}) => (
 );
 
 /** 3：客户多一家银行，你就再接一遍 —— 连线越来越乱 */
-const PartTangle: React.FC<{dur: number}> = ({dur}) => {
+export const PartTangle: React.FC<{dur: number}> = ({dur}) => {
 	const f = useCurrentFrame();
 	const n = 6;
 	const CW = 280; // 卡片宽
@@ -115,7 +115,7 @@ const PartTangle: React.FC<{dur: number}> = ({dur}) => {
 };
 
 /** 4：官网原话 —— 传统直联的问题 */
-const PartQuote: React.FC<{a: number; b: number; no: number}> = ({a, b, no}) => {
+export const PartQuote: React.FC<{a: number; b: number; no: number}> = ({a, b, no}) => {
 	const f = useCurrentFrame();
 	const stamp = useSpring(no, {damping: 11, stiffness: 220});
 	return (

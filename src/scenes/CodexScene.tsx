@@ -5,10 +5,10 @@ import {C, Camera, Cursor, FONT_MONO, FONT_UI, Paper, Sfx, Typed, easeInOut, ler
 import {Code, CodexApp, DiffBlock, Para, TermBlock, ToolLine} from '../ui/Codex';
 
 // 程序员在 Codex 里说的话
-const PROMPT = '照着银企通的沙盒文档 go.nexbankapi.com/docs/v2 把银行流水接进 ERP：新建客户 → 生成签约链接 → 查签约状态 → 拉流水，存进 bank_statement 表';
+export const PROMPT = '照着银企通的沙盒文档 go.nexbankapi.com/docs/v2 把银行流水接进 ERP：新建客户 → 生成签约链接 → 查签约状态 → 拉流水，存进 bank_statement 表';
 
 // Codex 读的文档页（与真实文档路径一致）
-const DOCS = [
+export const DOCS = [
 	['quick-start', '快速开始'],
 	['new-customer', '新建客户'],
 	['sign-url', '获取签约链接'],
@@ -16,7 +16,7 @@ const DOCS = [
 	['transaction-query', '流水查询'],
 ];
 // 每个文档页对应的接口（取自文档）
-const API = [
+export const API = [
 	['', 'Sandbox: https://go.nexbankapi.com'],
 	['POST', '/api/v2/customer/create'],
 	['POST', '/api/v2/sign/generateLink'],
@@ -24,7 +24,7 @@ const API = [
 	['POST', '/api/v2/bs/list'],
 ];
 
-const CODE = [
+export const CODE = [
 	`const BASE = process.env.NEXBANK_BASE ?? 'https://go.nexbankapi.com';`,
 	``,
 	`async function call(path: string, body?: object, customerCode?: string) {`,
@@ -50,8 +50,8 @@ const CODE = [
 	`};`,
 ];
 
-const OK = (s: string) => <span style={{color: '#3fb950'}}>{s}</span>;
-const OUT: React.ReactNode[] = [
+export const OK = (s: string) => <span style={{color: '#3fb950'}}>{s}</span>;
+export const OUT: React.ReactNode[] = [
 	<>
 		POST /api/v2/customer/create {OK('200')} customerCode=CUSTFA48DD8EFF437956
 	</>,

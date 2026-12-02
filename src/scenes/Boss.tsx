@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {C, Camera, FONT_UI, Icon, Paper, Sfx, useScene, useSpring} from '../lib';
 import {Avatar, Bubble, ChatHeader, ChatInput, Phone} from '../ui/Frames';
 
-const LinkCard: React.FC = () => (
+export const LinkCard: React.FC = () => (
 	<div style={{width: 470, background: '#fff', borderRadius: 18, padding: '20px 22px', boxShadow: '0 0 0 4px #16D97A, 0 10px 30px rgba(22,217,122,.3)'}}>
 		<div style={{fontSize: 29, fontWeight: 700, color: '#1f2329', lineHeight: 1.4}}>银企通™ API - 快速开始</div>
 		<div style={{fontSize: 23, color: '#646a73', marginTop: 8, lineHeight: 1.45}}>通过本指南，您将了解如何快速接入银企通™ API平台，实现银行流水数据的自动化获取</div>

@@ -39,9 +39,10 @@ for (let i = 0; i < CUES.length; i++) {
 	CUES[i].end = next ? Math.min(next.start, CUES[i].end + 0.6) : CUES[i].end + 0.8;
 }
 
-export const Subtitles: React.FC = () => {
+/** hideBefore：这个时间（秒）之前不出字幕（开场钩子的大字已经就是旁白） */
+export const Subtitles: React.FC<{hideBefore?: number}> = ({hideBefore = 0}) => {
 	const t = useCurrentFrame() / FPS;
-	const cue = CUES.find((c) => t >= c.start && t < c.end);
+	const cue = t < hideBefore ? undefined : CUES.find((c) => t >= c.start && t < c.end);
 	if (!cue) return null;
 	return (
 		<div style={{position: 'absolute', left: 40, right: 40, top: 1470, display: 'flex', justifyContent: 'center', pointerEvents: 'none'}}>

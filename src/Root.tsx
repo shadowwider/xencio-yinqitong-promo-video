@@ -2,30 +2,38 @@ import React from 'react';
 import {AbsoluteFill, Audio, Composition, Img, Sequence, Still, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, FPS, FontFaces, H, SceneProvider, TL, W, lerp} from './lib';
 import {Subtitles} from './Subtitles';
-import {Hook} from './scenes/Hook';
-import {PromoCover, PromoHook} from './scenes/PromoHook';
-import {Pain} from './scenes/Pain';
-import {Reveal} from './scenes/Reveal';
-import {Values} from './scenes/Values';
-import {Boss} from './scenes/Boss';
 import {CodexScene} from './scenes/CodexScene';
 import {Result} from './scenes/Result';
-import {EndScene, Vision} from './scenes/Vision';
+import {EndScene} from './scenes/Vision';
+import {HookCover, HookIsland} from './promo/HookIsland';
+import {WallScene} from './promo/WallScene';
+import {PromoReveal} from './promo/PromoReveal';
+import {DevScene} from './promo/DevScene';
+import {ReadyScene} from './promo/ReadyScene';
+import {MixDev} from './promo/MixDev';
+import {MixReady} from './promo/MixReady';
 
-const SCENES: Record<string, {C: React.FC; chapter: string}> = {
-	// 营销短版（crm-access-promo 分支）用到的场景：hook / codex / result / end
-	hook: {C: PromoHook, chapter: 'ERP / SaaS 接银行流水'},
-	pain: {C: Pain, chapter: '过去：一家一家银行去谈'},
-	reveal: {C: Reveal, chapter: '银企通 = 银行流水的 API 中转站'},
-	values: {C: Values, chapter: '对接入方的三点价值'},
-	boss: {C: Boss, chapter: '老板：转给技术'},
-	codex: {C: CodexScene, chapter: '接入：在 Codex 里说几句话'},
-	result: {C: Result, chapter: '电脑、手机签约页现成'},
-	vision: {C: Vision, chapter: '流水层的基础设施'},
-	end: {C: EndScene, chapter: '搜索银企通'},
-	// 主线完整版的开场
-	hookFull: {C: Hook, chapter: '客户的需求'},
+type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
+
+/** A 版（PromoFull）：整稿重写，全部新画面 */
+const SCENES_A: SceneMap = {
+	hook: {C: HookIsland},
+	wall: {C: WallScene, chapter: '为什么接不进来'},
+	reveal: {C: PromoReveal, chapter: '银企通：接一次'},
+	dev: {C: DevScene, chapter: '接入：文档 + AI 编程助手'},
+	ready: {C: ReadyScene, chapter: '签约页现成 · 流水自动进'},
+	cta: {C: EndScene},
 };
+
+/** B 版（PromoMix）：开头结尾同 A，中间复用原版的 Codex 演示和电脑/手机签约页（按新旁白重排时间） */
+const SCENES_B: SceneMap = {
+	...SCENES_A,
+	dev: {C: MixDev, chapter: '接入：文档 + AI 编程助手'},
+	ready: {C: MixReady, chapter: '签约页现成 · 流水自动进'},
+};
+
+void CodexScene;
+void Result;
 
 const TRANS = 10; // 转场帧数
 const TAIL = 30; // 片尾在最后一句后多停的帧数
@@ -78,7 +86,9 @@ const Bgm: React.FC = () => {
 	);
 };
 
-export const Main: React.FC = () => {
+export const Main: React.FC<{variant: 'A' | 'B'}> = ({variant}) => {
+	const SCENES = variant === 'A' ? SCENES_A : SCENES_B;
+	let n = 0;
 	return (
 		<AbsoluteFill style={{background: C.paper}}>
 			<FontFaces />
@@ -92,7 +102,7 @@ export const Main: React.FC = () => {
 						<SceneProvider value={sc}>
 							<SceneWrap first={i === 0}>
 								<S.C />
-								<Chapter text={S.chapter} idx={i} />
+								{S.chapter && <Chapter text={S.chapter} idx={n++} />}
 							</SceneWrap>
 						</SceneProvider>
 						{i > 0 && <Audio src={staticFile('sfx/whoosh.wav')} volume={0.35} />}
@@ -100,24 +110,26 @@ export const Main: React.FC = () => {
 				);
 			})}
 			<Watermark />
-			<Subtitles />
+			<Subtitles hideBefore={TL.scenes[0].end} />
 			<Audio src={staticFile('voice.wav')} volume={1} />
 			<Bgm />
 		</AbsoluteFill>
 	);
 };
 
-/** 封面（抖音/B站上传时用）：和视频第 0 帧同一套画面，去掉动效 */
+/** 封面（抖音/B站上传时用）：和视频第 0 帧同一套画面 */
 const Cover: React.FC = () => (
 	<AbsoluteFill>
 		<FontFaces />
-		<PromoCover strike={0} stamp={0} still />
+		<HookCover />
 	</AbsoluteFill>
 );
 
+const DUR = Math.round(TL.duration * FPS) + TAIL;
 export const RemotionRoot: React.FC = () => (
 	<>
-		<Composition id="YinQiTong" component={Main} durationInFrames={Math.round(TL.duration * FPS) + TAIL} fps={FPS} width={W} height={H} />
+		<Composition id="PromoFull" component={Main} defaultProps={{variant: 'A' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
+		<Composition id="PromoMix" component={Main} defaultProps={{variant: 'B' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
 		<Still id="Cover" component={Cover} width={W} height={H} />
 	</>
 );

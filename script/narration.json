@@ -1,41 +1,60 @@
 {
-  "_说明": "营销短版（crm-access-promo 分支）：hook 和 codex 第 0 句是新配音，其余句子原样复用主线终版女声（zh-cn-techagent-1）录音。改文案后运行 GEMINI_TTS_KEY=... python3 scripts/promo_splice.py --tts，再 npm run render。",
+  "_说明": "营销短版（crm-access-promo 分支）：A 版 PromoFull 与 B 版 PromoMix 共用这一条配音。改完运行 GEMINI_TTS_KEY=... VOICE=zh-cn-techagent-1 python3 scripts/voice.py，再渲染。",
   "scenes": [
     {
       "id": "hook",
-      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to ERP / SaaS software company owners, bright, confident, fast-paced and persuasive; a gripping 3-second hook: urgent, punchy, calling out the viewer's exact pain point as a sharp question",
+      "style": "Chinese short-video ad voice-over speaking straight to ERP/SaaS/CRM software company owners; calm, low and knowing, naming a sore spot they already feel; slight weight on 接不进来; no shouting, no hype",
       "lines": [
-        "你的 ERP，还在让客户手动导银行流水？"
+        "客户要银行流水，你的软件接不进来。"
       ]
     },
     {
-      "id": "codex",
-      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; brisk and fascinated, narrating a live demo as it happens, impressed by how fast it goes",
+      "id": "wall",
+      "style": "Same voice; storytelling that builds layer by layer, a little exasperated; crisp and rhythmic on the listed items, energy rising, then a resigned drop on 只能放弃",
       "lines": [
-        "用银企通接银行流水，有多快？看 Codex 演示。",
-        "程序员就说了几句话：照着银企通的沙盒文档，把银行流水接进我们的 ERP。",
-        "Codex 自己去读文档：新建客户、生成签约链接、查签约状态、拉流水。",
-        "写代码、连沙盒、返回 200，一条链路跑通。"
+        "每家银行，都得单独去谈，",
+        "签协议、架前置机、拉专线；",
+        "接回来的数据，格式还家家不一样。",
+        "周期长、成本高，很多软件只能放弃。"
       ]
     },
     {
-      "id": "result",
-      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; satisfied and impressed, showing off how effortless it is for the customer, upbeat and reassuring",
+      "id": "reveal",
+      "style": "Same voice; a bright turn after the pain: short beat of anticipation, land 银企通 clearly and proudly; then easy, confident explanation with a firm landing on 全通",
       "lines": [
-        "回到系统里，客户点一下「授权银行账户」，签约页面直接就打开了。",
-        "电脑上点，就在电脑上签；",
-        "手机上点，就在手机上签。客户企业自己授权，三分钟就签好银行。",
-        "这个签约页面，银企通也替你做好了。",
-        "银行流水就自己流进来了：记账日期、对方户名、收支金额、余额，一条不落。"
+        "现在，有了 <short pause> 银企通。",
+        "各家银行，它统一接好；",
+        "你只接一套 API，15 家主流银行全通。"
       ]
     },
     {
-      "id": "end",
-      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; thoughtful at first, then rising to an inspiring, powerful close and a clear, friendly call to action",
+      "id": "dev",
+      "style": "Same voice; brisk, matter-of-fact, lightly impressed, talking to a CTO: no hype, just how easy it is; stress 10 到 30 分钟",
       "lines": [
-        "想让你的软件也接上银行？搜索银企通，沙盒免费试用。"
+        "文档齐全，自带 AI 接入提示词；",
+        "交给 AI 编程助手，10 到 30 分钟完成接入。"
+      ]
+    },
+    {
+      "id": "ready",
+      "style": "Same voice; satisfied and reassuring, quick and light, a small smile on 点一下就签",
+      "lines": [
+        "签约页现成，电脑手机点一下就签；",
+        "银行流水，自动进你的系统。"
+      ]
+    },
+    {
+      "id": "cta",
+      "style": "Same voice; warm, confident, clear call to action, slightly slower so 银企通 and 免费 are unmistakable",
+      "lines": [
+        "搜索银企通，免费沙盒试用。"
       ]
     }
   ],
-  "_holds": {}
+  "_holds": {
+    "_说明": "对齐后在这些句子后面额外插入的静音秒数",
+    "现在，有了 银企通。": 0.8,
+    "交给 AI 编程助手，10 到 30 分钟完成接入。": 0.4,
+    "搜索银企通，免费沙盒试用。": 0.6
+  }
 }

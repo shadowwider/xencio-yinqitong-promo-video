@@ -55,6 +55,15 @@ export const useScene = () => {
 	};
 };
 
+/**
+ * 把一个按句子驱动的旧场景（用 useScene 的 L/E/D）塞进新时间段：
+ * lines 给出「假句子」的起止秒（相对当前 Sequence 开头），dur 是假场景总秒数。
+ * 旧场景里所有挂在 L(i)/E(i) 上的动画都会按新时间重排。
+ */
+export const Remap: React.FC<{lines: [number, number][]; dur: number; children: React.ReactNode}> = ({lines, dur, children}) => (
+	<SceneProvider value={{id: 'remap', start: 0, end: dur, lines: lines.map(([start, end]) => ({text: '', start, end}))}}>{children}</SceneProvider>
+);
+
 // ---------- easing helpers ----------
 export const ease = Easing.bezier(0.25, 0.1, 0.25, 1);
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);

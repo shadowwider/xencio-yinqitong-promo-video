@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {C, FONT_UI, Icon, Marker, Paper, Pop, Sfx, lerp, useScene} from '../lib';
 
-const Card: React.FC<{n: number; title: string; desc: string; active: boolean; at: number; children: React.ReactNode}> = ({n, title, desc, active, at, children}) => (
+export const Card: React.FC<{n: number; title: string; desc: string; active: boolean; at: number; children: React.ReactNode}> = ({n, title, desc, active, at, children}) => (
 	<Pop at={at} from={0.8} y={60}>
 		<div
 			style={{
@@ -30,7 +30,7 @@ const Card: React.FC<{n: number; title: string; desc: string; active: boolean; a
 );
 
 /** 一次接入 → ERP / OA / TMS 都能用 */
-const Systems: React.FC<{at: number}> = ({at}) => {
+export const Systems: React.FC<{at: number}> = ({at}) => {
 	const f = useCurrentFrame();
 	const sys = ['ERP', 'OA', 'TMS'];
 	return (
@@ -55,7 +55,7 @@ const Systems: React.FC<{at: number}> = ({at}) => {
 	);
 };
 
-const Flow: React.FC<{at: number}> = ({at}) => {
+export const Flow: React.FC<{at: number}> = ({at}) => {
 	const f = useCurrentFrame();
 	return (
 		<>
@@ -74,7 +74,7 @@ const Flow: React.FC<{at: number}> = ({at}) => {
 	);
 };
 
-const Bars: React.FC<{at: number}> = ({at}) => {
+export const Bars: React.FC<{at: number}> = ({at}) => {
 	const f = useCurrentFrame();
 	const p = lerp(f, at + 8, at + 30, 0, 1);
 	const q = lerp(f, at + 30, at + 46, 0, 1);

@@ -3,7 +3,7 @@ import {Sequence, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, Icon, Marker, Paper, Pop, Sfx, Typed, lerp, useScene, useSpring} from '../lib';
 import {Logo} from './Reveal';
 
-const PartBig: React.FC = () => (
+export const PartBig: React.FC = () => (
 	<Paper>
 		<div style={{position: 'absolute', top: 560, left: 0, right: 0, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700, color: C.ink}}>
 			<Pop at={2}>
@@ -18,8 +18,8 @@ const PartBig: React.FC = () => (
 	</Paper>
 );
 
-const TILES = ['工商信息', '合同', '发票', '订单', '库存', '客户'];
-const PartPuzzle: React.FC<{fit: number}> = ({fit}) => {
+export const TILES = ['工商信息', '合同', '发票', '订单', '库存', '客户'];
+export const PartPuzzle: React.FC<{fit: number}> = ({fit}) => {
 	const f = useCurrentFrame();
 	const fly = useSpring(fit - 12, {damping: 14, stiffness: 120});
 	const R = 330;
@@ -83,7 +83,7 @@ const PartPuzzle: React.FC<{fit: number}> = ({fit}) => {
 	);
 };
 
-const Slab: React.FC<{y: number; title: string; sub: string; green?: boolean; at: number}> = ({y, title, sub, green, at}) => {
+export const Slab: React.FC<{y: number; title: string; sub: string; green?: boolean; at: number}> = ({y, title, sub, green, at}) => {
 	const s = useSpring(at, {damping: 14});
 	return (
 		<div style={{position: 'absolute', left: 140, top: y, width: 800, height: 230, opacity: s, transform: `translateY(${(1 - s) * 120}px) perspective(1600px) rotateX(28deg)`, transformOrigin: 'center bottom'}}>
@@ -97,7 +97,7 @@ const Slab: React.FC<{y: number; title: string; sub: string; green?: boolean; at
 	);
 };
 
-const PartInfra: React.FC<{a: number; b: number; c: number}> = ({a, b, c}) => {
+export const PartInfra: React.FC<{a: number; b: number; c: number}> = ({a, b, c}) => {
 	const f = useCurrentFrame();
 	return (
 		<Paper>
@@ -125,7 +125,7 @@ const PartInfra: React.FC<{a: number; b: number; c: number}> = ({a, b, c}) => {
 	);
 };
 
-const PartEnd: React.FC<{search: number; btn: number}> = ({search, btn}) => {
+export const PartEnd: React.FC<{search: number; btn: number}> = ({search, btn}) => {
 	const f = useCurrentFrame();
 	const b = useSpring(btn, {damping: 10, stiffness: 180});
 	return (
@@ -146,7 +146,7 @@ const PartEnd: React.FC<{search: number; btn: number}> = ({search, btn}) => {
 				<div style={{height: 92, padding: '0 40px', borderRadius: 46, background: '#fe2c55', color: '#fff', fontSize: 40, fontWeight: 700, display: 'grid', placeItems: 'center'}}>搜索</div>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 980, display: 'flex', justifyContent: 'center', opacity: f >= btn ? 1 : 0, transform: `scale(${0.6 + 0.4 * b})`}}>
-				<div style={{background: C.green, color: '#062b17', fontFamily: FONT_UI, fontSize: 60, fontWeight: 700, padding: '24px 70px', borderRadius: 24, boxShadow: '0 0 80px rgba(22,217,122,.5)'}}>沙盒免费试用 →</div>
+				<div style={{background: C.green, color: '#062b17', fontFamily: FONT_UI, fontSize: 60, fontWeight: 700, padding: '24px 70px', borderRadius: 24, boxShadow: '0 0 80px rgba(22,217,122,.5)'}}>免费沙盒试用 →</div>
 			</div>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 1170, textAlign: 'center', fontFamily: `'Segoe UI Web', ${FONT_UI}`, fontSize: 38, color: '#aaa', opacity: lerp(f, btn + 6, btn + 14, 0, 1)}}>
 				go.nexbankapi.com
