@@ -12,7 +12,8 @@ import {DevScene} from './promo/DevScene';
 import {ReadyScene} from './promo/ReadyScene';
 import {MixDev} from './promo/MixDev';
 import {MixReady} from './promo/MixReady';
-import {HowToCover, HowToHook, Step1Scene, Step2Scene} from './promo/HowTo';
+import {HowToCover, HowToHook, Step1Scene} from './promo/HowTo';
+import {Step2Codex} from './promo/Step2Codex';
 
 type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
 
@@ -37,7 +38,7 @@ const SCENES_B: SceneMap = {
 const SCENES_H: SceneMap = {
 	hook: {C: HowToHook},
 	step1: {C: Step1Scene, chapter: '第 1 步 · 复制写好的提示词'},
-	step2: {C: Step2Scene, chapter: '第 2 步 · 粘贴给 AI 编程助手'},
+	step2: {C: Step2Codex, chapter: '第 2 步 · 粘贴进 Codex'},
 	step3: {C: ReadyScene, chapter: '第 3 步 · 客户授权，流水进系统'},
 	cta: {C: EndScene},
 };

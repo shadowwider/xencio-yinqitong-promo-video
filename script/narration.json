@@ -12,8 +12,7 @@
       "id": "step1",
       "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; brisk step narration, a little proud on 写好了 and 不用自己敲",
       "lines": [
-        "第一步：打开银企通文档，复制写好的接入提示词。",
-        "接口、参数、签约流程，全写好了，不用自己敲。"
+        "第一步：打开银企通文档，复制写好的接入提示词。"
       ]
     },
     {
@@ -21,7 +20,8 @@
       "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; quick and easy, lightly impressed, stress 10 到 30 分钟",
       "lines": [
         "第二步：粘贴给 AI 编程助手，比如 Codex。",
-        "代码它来写，10 到 30 分钟，完成 API 接入。"
+        "接口、参数、签约流程，提示词里全写好了，不用自己敲。",
+        "Codex 自己读文档、写代码，10 到 30 分钟，完成 API 接入。"
       ]
     },
     {
@@ -42,6 +42,6 @@
   ],
   "_holds": {
     "_说明": "对齐后在这些句子后面额外插入的静音秒数",
-    "代码它来写，10 到 30 分钟，完成 API 接入。": 0.3
+    "Codex 自己读文档、写代码，10 到 30 分钟，完成 API 接入。": 0.3
   }
 }

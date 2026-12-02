@@ -10,51 +10,59 @@ import {BTN, CODE, DocsPage, ED_H, ED_W, Editor, MAIN_X, OUT, SEGOE, TITLE_H, BA
  */
 
 // ================= hook =================
-const STEPS = ['复制写好的提示词', '粘贴给 AI 编程助手', '客户授权，流水进系统'];
+const STEPS = ['复制提示词', '粘贴给 Codex', '客户授权'];
 
-export const HowToCover: React.FC<{pillsAt?: number; still?: boolean}> = ({pillsAt = 9999, still}) => {
-	const f = useCurrentFrame();
-	const t = still ? 0 : f;
+/** 首页 / 封面：标签「只需 3 步」→ 两行大标题 → 1-2-3 步骤轨道（第 0 帧就是完整封面） */
+export const HowToCover: React.FC<{stepAt?: number; still?: boolean}> = ({stepAt = 0, still}) => {
+	const frame = useCurrentFrame();
+	const f = still ? 9999 : frame;
+	const t = still ? 0 : frame;
+	const gap = 7;
+	const fill = (i: number) => (still ? 1 : lerp(f, stepAt + i * gap, stepAt + i * gap + 6, 0, 1));
+	const track = still ? 1 : lerp(f, stepAt, stepAt + gap * 2 + 6, 0, 1, easeInOut);
+	const CX = [210, 540, 870];
 	return (
 		<Paper dark>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center'}}>
-				<div style={{display: 'flex', alignItems: 'center', gap: 16, padding: '10px 26px', borderRadius: 40, border: '2px solid rgba(255,255,255,.18)'}}>
-					<BrandLogo white w={210} />
-					<span style={{fontFamily: FONT_UI, fontSize: 32, color: '#cfd3cf', fontWeight: 700, letterSpacing: 2}}>接入教程</span>
-				</div>
+				<BrandLogo white w={360} />
 			</div>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 430, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700, transform: `scale(${1 + t * 0.0009})`}}>
-				<div style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 10, color: C.marker}}>
-					<span style={{fontFamily: SEGOE, fontSize: 330, lineHeight: 1, letterSpacing: -6, textShadow: '0 0 80px rgba(60,245,154,.35)'}}>3</span>
-					<span style={{fontSize: 150}}>步</span>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700, transform: `scale(${1 + t * 0.0008})`}}>
+				<div style={{display: 'inline-flex', alignItems: 'center', gap: 22, fontSize: 44, color: C.marker, letterSpacing: 6}}>
+					<span style={{width: 70, height: 3, background: 'rgba(60,245,154,.6)'}} />
+					接入教程 · 只需 3 步
+					<span style={{width: 70, height: 3, background: 'rgba(60,245,154,.6)'}} />
 				</div>
-				<div style={{fontSize: 104, color: '#fff', marginTop: 20, letterSpacing: 3, lineHeight: 1.25}}>
+				<div style={{fontSize: 132, color: '#fff', marginTop: 34, letterSpacing: 4, lineHeight: 1.22}}>
 					把银行流水
 					<br />
-					接进你的 ERP
+					接进你的 <span style={{color: C.marker}}>ERP</span>
 				</div>
 			</div>
-			{!still && (
-				<div style={{position: 'absolute', left: 120, right: 120, top: 1070, display: 'flex', flexDirection: 'column', gap: 22}}>
-					{STEPS.map((s, i) => (
-						<Pop key={s} at={pillsAt + i * 6} y={24}>
-							<div style={{display: 'flex', alignItems: 'center', gap: 22, background: 'rgba(255,255,255,.07)', border: '2px solid rgba(255,255,255,.12)', borderRadius: 22, padding: '18px 28px', fontFamily: FONT_UI}}>
-								<div style={{width: 64, height: 64, borderRadius: 32, background: C.marker, color: '#062b17', fontFamily: SEGOE, fontSize: 38, fontWeight: 700, display: 'grid', placeItems: 'center'}}>{i + 1}</div>
-								<div style={{fontSize: 46, fontWeight: 700, color: '#f2f2f2'}}>{s}</div>
+			{/* 1-2-3 步骤轨道 */}
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1000, height: 260, fontFamily: FONT_UI}}>
+				<div style={{position: 'absolute', left: CX[0], width: CX[2] - CX[0], top: 58, height: 6, borderRadius: 3, background: 'rgba(255,255,255,.14)'}} />
+				<div style={{position: 'absolute', left: CX[0], width: (CX[2] - CX[0]) * track, top: 58, height: 6, borderRadius: 3, background: C.marker}} />
+				{STEPS.map((s, i) => {
+					const p = fill(i);
+					return (
+						<div key={s} style={{position: 'absolute', left: CX[i] - 150, width: 300, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+							<div style={{width: 122, height: 122, borderRadius: 61, display: 'grid', placeItems: 'center', background: p > 0.5 ? C.marker : C.dark, boxShadow: `0 0 0 5px ${p > 0.5 ? C.marker : 'rgba(255,255,255,.3)'}, 0 0 ${50 * p}px rgba(60,245,154,${0.45 * p})`, transform: `scale(${1 + 0.18 * Math.sin(Math.PI * p)})`, fontFamily: SEGOE, fontSize: 64, fontWeight: 700, color: p > 0.5 ? '#062b17' : '#fff'}}>
+								{i + 1}
 							</div>
-						</Pop>
-					))}
-				</div>
-			)}
+							<div style={{marginTop: 26, fontSize: 44, fontWeight: 700, color: '#f2f2f2', whiteSpace: 'nowrap'}}>{s}</div>
+						</div>
+					);
+				})}
+			</div>
 			{!still && <Sfx at={0} s="impact" v={0.6} />}
-			{!still && STEPS.map((_, i) => <Sfx key={i} at={pillsAt + i * 6} s="pop" v={0.35} />)}
+			{!still && STEPS.map((_, i) => <Sfx key={i} at={stepAt + i * gap} s="pop" v={0.35} />)}
 		</Paper>
 	);
 };
 
 export const HowToHook: React.FC = () => {
 	const {L, E} = useScene();
-	return <HowToCover pillsAt={L(0) + Math.round((E(0) - L(0)) * 0.45)} />;
+	return <HowToCover stepAt={L(0) + Math.round((E(0) - L(0)) * 0.3)} />;
 };
 
 // ================= step1：复制写好的提示词 =================
@@ -111,54 +119,33 @@ const PromptSheet: React.FC<{itemAt: number[]; stampAt: number}> = ({itemAt, sta
 
 export const Step1Scene: React.FC = () => {
 	const f = useCurrentFrame();
-	const {L, E} = useScene();
+	const {L, E, D} = useScene();
 	const s0 = E(0) - L(0);
-	const s1 = E(1) - L(1);
 	const scrollSide = lerp(f, L(0) + 2, L(0) + Math.round(s0 * 0.4), 0, 470, easeInOut);
 	const hot = lerp(f, L(0), L(0) + Math.round(s0 * 0.4), 120, 760, easeInOut);
 	const pushB = L(0) + Math.round(s0 * 0.45);
-	const clickAt = L(0) + Math.round(s0 * 0.8); // 「复制」
+	const clickAt = L(0) + Math.round(s0 * 0.78); // 「复制」
 	const focus = {x: MAIN_X + 450, y: TITLE_H + BAR_H + 560};
 	const keys = [
-		{f: 0, x: WIN_W / 2, y: WIN_H / 2, s: 0.82, rx: 6, ry: -5},
+		{f: 0, x: WIN_W / 2, y: WIN_H / 2, s: 0.86, rx: 6, ry: -5},
 		{f: pushB, x: focus.x, y: focus.y, s: 1.24},
-		{f: E(0) + 6, x: focus.x, y: focus.y + 10, s: 1.32},
+		{f: D, x: focus.x, y: focus.y + 10, s: 1.34},
 	];
-	// L1：提示词展开成整张
-	const sheetIn = L(1) - 6;
-	const sheet = useSpring(sheetIn, {damping: 17, stiffness: 130});
-	const docsOut = lerp(f, sheetIn, sheetIn + 12, 0, 1, easeInOut);
-	const itemAt = [0.0, 0.16, 0.32, 0.46].map((p) => L(1) + Math.round(s1 * p));
-	const stampAt = L(1) + Math.round(s1 * 0.66); // 「不用自己敲」
 	return (
 		<Paper>
-			{docsOut < 1 && (
-				<div style={{position: 'absolute', inset: 0, opacity: 1 - docsOut, filter: docsOut > 0 ? `blur(${docsOut * 10}px)` : undefined}}>
-					<Camera keys={keys}>
-						<DocsPage scroll={scrollSide} hot={hot} clickAt={clickAt} />
-						<Cursor
-							path={[
-								{f: pushB - 10, x: BTN.x + 340, y: BTN.y + 210},
-								{f: clickAt - 3, x: BTN.x, y: BTN.y + 6},
-							]}
-							clicks={[clickAt]}
-							scale={1.3}
-						/>
-					</Camera>
-				</div>
-			)}
-			{f >= sheetIn && (
-				<div style={{position: 'absolute', inset: 0, opacity: Math.min(1, sheet * 1.6), transform: `translateY(${(1 - sheet) * 160}px) scale(${0.85 + 0.15 * sheet})`, transformOrigin: '50% 30%'}}>
-					<PromptSheet itemAt={itemAt} stampAt={stampAt} />
-				</div>
-			)}
+			<Camera keys={keys}>
+				<DocsPage scroll={scrollSide} hot={hot} clickAt={clickAt} />
+				<Cursor
+					path={[
+						{f: pushB - 10, x: BTN.x + 340, y: BTN.y + 210},
+						{f: clickAt - 3, x: BTN.x, y: BTN.y + 6},
+					]}
+					clicks={[clickAt]}
+					scale={1.3}
+				/>
+			</Camera>
 			<Sfx at={clickAt} s="click" v={0.7} />
 			<Sfx at={clickAt + 2} s="pop" v={0.35} />
-			<Sfx at={sheetIn} s="swish" v={0.4} />
-			{itemAt.map((a, i) => (
-				<Sfx key={i} at={a} s="pop" v={0.3} />
-			))}
-			<Sfx at={stampAt} s="stamp" v={0.6} />
 		</Paper>
 	);
 };
