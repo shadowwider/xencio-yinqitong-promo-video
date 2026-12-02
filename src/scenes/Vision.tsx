@@ -157,6 +157,17 @@ const PartEnd: React.FC<{search: number; btn: number}> = ({search, btn}) => {
 	);
 };
 
+/** 营销短版的片尾：只有 CTA 一句，PartEnd 的节奏挂在第 0 句上 */
+export const EndScene: React.FC = () => {
+	const {L, E, D} = useScene();
+	const s = E(0) - L(0);
+	return (
+		<Sequence from={L(0)} durationInFrames={D - L(0) + 60}>
+			<PartEnd search={Math.round(s * 0.38)} btn={Math.round(s * 0.7)} />
+		</Sequence>
+	);
+};
+
 export const Vision: React.FC = () => {
 	const {L, E, D} = useScene();
 	const s1 = E(1) - L(1);

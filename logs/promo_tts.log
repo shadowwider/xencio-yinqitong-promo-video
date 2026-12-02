@@ -1,0 +1,15 @@
+送去配音的段落（★=新句，其余是上下文）：
+  ★你的 ERP，还在让客户手动导银行流水？
+  ★用银企通接银行流水，有多快？看 Codex 演示。 | 程序员就说了几句话：照着银企通的沙盒文档，把银行流水接进我们的 ERP。
++ /usr/bin/python3 /home/guocc/cms/yinqitong-video/scripts/gemini_tts.py say --voice zh-cn-techagent-1 --parts /home/guocc/cms/yinqitong-video/audio/promo/new/parts.json --out /home/guocc/cms/yinqitong-
+/home/guocc/cms/yinqitong-video/audio/promo/new/take.wav  12.8s
++ ffmpeg -y -loglevel error -i /home/guocc/cms/yinqitong-video/audio/promo/new/take.wav -af silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45
++ /home/guocc/fun/GPT-SoVITS/venv/bin/python /home/guocc/cms/yinqitong-video/scripts/align.py /home/guocc/cms/yinqitong-video/audio/promo/new/voice.wav /home/guocc/cms/yinqitong-video/audio/promo/new/na
+aligned 68/69 chars (98.6%), audio 12.49s
+n0          0.00-   3.45
+n1          3.45-  12.49
+hook      0.00-  3.45  ★你的 ERP，还在让
+codex     3.45- 21.58  ★用银企通接银行流水， | 程序员就说了几句话： | Codex 自己去读 | 写代码、连沙盒、返回
+result   21.58- 42.72  回到系统里，客户点一 | 电脑上点，就在电脑上 | 手机上点，就在手机上 | 这个签约页面，银企通 | 银行流水就自己流进来
+end      42.72- 47.44  想让你的软件也接上银
+总时长 47.44s（TEMPO=1.0）

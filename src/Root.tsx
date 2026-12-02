@@ -2,27 +2,33 @@ import React from 'react';
 import {AbsoluteFill, Audio, Composition, Img, Sequence, Still, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, FPS, FontFaces, H, SceneProvider, TL, W, lerp} from './lib';
 import {Subtitles} from './Subtitles';
-import {Hook, ShotCover} from './scenes/Hook';
+import {Hook} from './scenes/Hook';
+import {PromoCover, PromoHook} from './scenes/PromoHook';
 import {Pain} from './scenes/Pain';
 import {Reveal} from './scenes/Reveal';
 import {Values} from './scenes/Values';
 import {Boss} from './scenes/Boss';
 import {CodexScene} from './scenes/CodexScene';
 import {Result} from './scenes/Result';
-import {Vision} from './scenes/Vision';
+import {EndScene, Vision} from './scenes/Vision';
 
 const SCENES: Record<string, {C: React.FC; chapter: string}> = {
-	hook: {C: Hook, chapter: '客户的需求'},
+	// 营销短版（crm-access-promo 分支）用到的场景：hook / codex / result / end
+	hook: {C: PromoHook, chapter: 'ERP / SaaS 接银行流水'},
 	pain: {C: Pain, chapter: '过去：一家一家银行去谈'},
 	reveal: {C: Reveal, chapter: '银企通 = 银行流水的 API 中转站'},
 	values: {C: Values, chapter: '对接入方的三点价值'},
 	boss: {C: Boss, chapter: '老板：转给技术'},
-	codex: {C: CodexScene, chapter: '技术：在 Codex 里说几句话'},
-	result: {C: Result, chapter: '客户自助签约，流水自动进系统'},
+	codex: {C: CodexScene, chapter: '接入：在 Codex 里说几句话'},
+	result: {C: Result, chapter: '电脑、手机签约页现成'},
 	vision: {C: Vision, chapter: '流水层的基础设施'},
+	end: {C: EndScene, chapter: '搜索银企通'},
+	// 主线完整版的开场
+	hookFull: {C: Hook, chapter: '客户的需求'},
 };
 
 const TRANS = 10; // 转场帧数
+const TAIL = 30; // 片尾在最后一句后多停的帧数
 
 const SceneWrap: React.FC<{children: React.ReactNode; first: boolean}> = ({children, first}) => {
 	const f = useCurrentFrame();
@@ -80,7 +86,7 @@ export const Main: React.FC = () => {
 				const S = SCENES[sc.id];
 				if (!S) return null;
 				const from = Math.round(sc.start * FPS);
-				const end = Math.round(sc.end * FPS) + (i < TL.scenes.length - 1 ? TRANS : 45);
+				const end = Math.round(sc.end * FPS) + (i < TL.scenes.length - 1 ? TRANS : TAIL);
 				return (
 					<Sequence key={sc.id} from={from} durationInFrames={end - from} name={sc.id}>
 						<SceneProvider value={sc}>
@@ -105,13 +111,13 @@ export const Main: React.FC = () => {
 const Cover: React.FC = () => (
 	<AbsoluteFill>
 		<FontFaces />
-		<ShotCover warn={0} still />
+		<PromoCover strike={0} stamp={0} still />
 	</AbsoluteFill>
 );
 
 export const RemotionRoot: React.FC = () => (
 	<>
-		<Composition id="YinQiTong" component={Main} durationInFrames={Math.round(TL.duration * FPS) + 45} fps={FPS} width={W} height={H} />
+		<Composition id="YinQiTong" component={Main} durationInFrames={Math.round(TL.duration * FPS) + TAIL} fps={FPS} width={W} height={H} />
 		<Still id="Cover" component={Cover} width={W} height={H} />
 	</>
 );
