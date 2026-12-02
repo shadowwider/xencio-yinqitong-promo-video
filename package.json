@@ -9,8 +9,8 @@
     "sfx": "${PYTHON:-python3} scripts/sfx.py 140",
     "render": "npm run render:a && npm run render:b",
     "build": "npm run voice && npm run sfx && npm run render",
-    "render:a": "remotion render PromoFull out/raw.mp4 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/promo-A.mp4 && rm out/raw.mp4 && echo 'DONE -> out/promo-A.mp4'",
-    "render:b": "remotion render PromoMix out/raw.mp4 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/promo-B.mp4 && rm out/raw.mp4 && echo 'DONE -> out/promo-B.mp4'"
+    "render:a": "remotion render PromoFull out/raw.mp4 --concurrency=3 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/promo-A.mp4 && rm out/raw.mp4 && echo 'DONE -> out/promo-A.mp4'",
+    "render:b": "remotion render PromoMix out/raw.mp4 --concurrency=3 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/promo-B.mp4 && rm out/raw.mp4 && echo 'DONE -> out/promo-B.mp4'"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.545",
