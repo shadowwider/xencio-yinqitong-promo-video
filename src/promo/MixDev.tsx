@@ -62,7 +62,7 @@ export const MixDev: React.FC = () => {
 			>
 				<span style={{background: C.marker, color: '#062b17', padding: '2px 12px', borderRadius: 999, fontSize: 22}}>示例</span>
 				<span>Codex</span>
-				<span style={{color: 'rgba(255,255,255,.55)', fontWeight: 400}}>· 也可用 Cursor / Claude Code</span>
+				
 			</div>
 
 			{/* 末尾大字 */}

@@ -7,21 +7,21 @@ import {DiffBlock, TermBlock} from '../ui/Codex';
 /**
  * dev（A 版）：
  * L0「文档齐全，自带 AI 接入提示词」—— 浏览器里的银企通文档页（侧栏接口列表快速滚过），镜头推到「使用 AI 接入」卡片，点「复制接入提示词」→「已复制」
- * L1「交给 AI 编程助手，10 到 30 分钟完成接入」—— Codex · Cursor · Claude Code 三个等权文字标签 → 通用 AI 编辑器（示例）粘贴提示词、写代码、四个接口 200 ✓
+ * L1「交给 AI 编程助手，10 到 30 分钟完成接入」—— 「以 Codex 为例」标签 → 通用 AI 编辑器（示例）粘贴提示词、写代码、四个接口 200 ✓
  *     → 大字「10–30 分钟」+「完成 API 接入」
  */
 
-const SEGOE = `'Segoe UI Web', ${FONT_UI}`;
+export const SEGOE = `'Segoe UI Web', ${FONT_UI}`;
 
 // ---------- 文档页（world 坐标，窗口 1240×1240） ----------
-const WIN_W = 1240;
-const WIN_H = 1240;
-const SIDE_W = 330;
-const BAR_H = 64; // 地址栏
-const TITLE_H = 38; // WinFrame 标题栏
+export const WIN_W = 1240;
+export const WIN_H = 1240;
+export const SIDE_W = 330;
+export const BAR_H = 64; // 地址栏
+export const TITLE_H = 38; // WinFrame 标题栏
 
 type SideRow = {h: string} | {t: string} | {api: string; cn: string};
-const SIDE: SideRow[] = [
+export const SIDE: SideRow[] = [
 	{h: '指南'},
 	{t: '概览'},
 	{t: '快速开始'},
@@ -44,9 +44,9 @@ const SIDE: SideRow[] = [
 	{t: '错误码'},
 	{t: '支持银行'},
 ];
-const rowH = (r: SideRow) => ('h' in r ? 64 : 'api' in r ? 84 : 58);
+export const rowH = (r: SideRow) => ('h' in r ? 64 : 'api' in r ? 84 : 58);
 
-const Sidebar: React.FC<{scroll: number; hot: number}> = ({scroll, hot}) => {
+export const Sidebar: React.FC<{scroll: number; hot: number}> = ({scroll, hot}) => {
 	let y = 18;
 	return (
 		<div style={{position: 'absolute', left: 0, top: 0, width: SIDE_W, bottom: 0, background: '#f6f7f8', borderRight: '1px solid #e4e6e9', overflow: 'hidden'}}>
@@ -96,7 +96,7 @@ const Sidebar: React.FC<{scroll: number; hot: number}> = ({scroll, hot}) => {
 	);
 };
 
-const AddressBar: React.FC = () => (
+export const AddressBar: React.FC = () => (
 	<div style={{height: BAR_H, display: 'flex', alignItems: 'center', gap: 18, padding: '0 22px', background: '#f3f3f3', borderBottom: '1px solid #e2e2e2'}}>
 		<Icon n="back" s={24} c="#555" />
 		<Icon n="fwd" s={24} c="#aaa" />
@@ -115,10 +115,10 @@ const AddressBar: React.FC = () => (
 );
 
 // AI 卡片里按钮的位置（world 坐标，用于光标）
-const MAIN_X = SIDE_W;
-const BTN = {x: MAIN_X + 84 + 160, y: TITLE_H + BAR_H + 620};
+export const MAIN_X = SIDE_W;
+export const BTN = {x: MAIN_X + 84 + 160, y: TITLE_H + BAR_H + 620};
 
-const DocsPage: React.FC<{scroll: number; hot: number; clickAt: number}> = ({scroll, hot, clickAt}) => {
+export const DocsPage: React.FC<{scroll: number; hot: number; clickAt: number}> = ({scroll, hot, clickAt}) => {
 	const f = useCurrentFrame();
 	const pressed = f >= clickAt;
 	const toast = useSpring(clickAt + 2, {damping: 13, stiffness: 180});
@@ -234,9 +234,9 @@ const DocsPage: React.FC<{scroll: number; hot: number; clickAt: number}> = ({scr
 };
 
 // ---------- AI 编辑器（示例，world 宽 600） ----------
-const ED_W = 600;
-const ED_H = 560;
-const CODE = [
+export const ED_W = 600;
+export const ED_H = 560;
+export const CODE = [
 	`const BASE = 'https://go.nexbankapi.com';`,
 	``,
 	`export const nexbank = {`,
@@ -250,8 +250,8 @@ const CODE = [
 	`    call('/api/v2/bs/list', q, code),`,
 	`};`,
 ];
-const ok = (s: string) => <span style={{color: '#3fb950', fontWeight: 700}}>{s}</span>;
-const OUT: React.ReactNode[] = [
+export const ok = (s: string) => <span style={{color: '#3fb950', fontWeight: 700}}>{s}</span>;
+export const OUT: React.ReactNode[] = [
 	<>POST /api/v2/customer/create {ok('200 ✓')}</>,
 	<>POST /api/v2/sign/generateLink {ok('200 ✓')}</>,
 	<>GET /api/v2/customer/syncDataInfo {ok('200 ✓')}</>,
@@ -259,7 +259,7 @@ const OUT: React.ReactNode[] = [
 	<>{ok('✓ 4 passed')} (sandbox)</>,
 ];
 
-const Editor: React.FC<{pasteAt: number; codeShown: number; termAt: number; outShown: number; scroll: number}> = ({pasteAt, codeShown, termAt, outShown, scroll}) => {
+export const Editor: React.FC<{pasteAt: number; codeShown: number; termAt: number; outShown: number; scroll: number}> = ({pasteAt, codeShown, termAt, outShown, scroll}) => {
 	const f = useCurrentFrame();
 	const paste = useSpring(pasteAt, {damping: 14, stiffness: 170});
 	const flash = lerp(f, pasteAt, pasteAt + 14, 1, 0);
@@ -294,7 +294,7 @@ const Editor: React.FC<{pasteAt: number; codeShown: number; termAt: number; outS
 	);
 };
 
-const TOOLS = ['Codex', 'Cursor', 'Claude Code'];
+export const TOOLS = ['以 Codex 为例']; // 只举 Codex 一个例子，不罗列国外工具
 
 export const DevScene: React.FC = () => {
 	const f = useCurrentFrame();
@@ -436,7 +436,7 @@ export const DevScene: React.FC = () => {
 	);
 };
 
-const Chip: React.FC<{at: number; text: string}> = ({at, text}) => {
+export const Chip: React.FC<{at: number; text: string}> = ({at, text}) => {
 	const s = useSpring(at, {damping: 12, stiffness: 180, mass: 0.7});
 	return (
 		<div

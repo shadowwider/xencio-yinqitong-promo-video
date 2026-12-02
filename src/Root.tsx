@@ -5,13 +5,14 @@ import {Subtitles} from './Subtitles';
 import {CodexScene} from './scenes/CodexScene';
 import {Result} from './scenes/Result';
 import {EndScene} from './scenes/Vision';
-import {HookCover, HookIsland} from './promo/HookIsland';
+import {HookIsland} from './promo/HookIsland';
 import {WallScene} from './promo/WallScene';
 import {PromoReveal} from './promo/PromoReveal';
 import {DevScene} from './promo/DevScene';
 import {ReadyScene} from './promo/ReadyScene';
 import {MixDev} from './promo/MixDev';
 import {MixReady} from './promo/MixReady';
+import {HowToCover, HowToHook, Step1Scene, Step2Scene} from './promo/HowTo';
 
 type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
 
@@ -30,6 +31,15 @@ const SCENES_B: SceneMap = {
 	...SCENES_A,
 	dev: {C: MixDev, chapter: '接入：文档 + AI 编程助手'},
 	ready: {C: MixReady, chapter: '签约页现成 · 流水自动进'},
+};
+
+/** 教程短版（PromoHowTo）：三步把银行流水接进 ERP。第三步复用 A 版的 ReadyScene */
+const SCENES_H: SceneMap = {
+	hook: {C: HowToHook},
+	step1: {C: Step1Scene, chapter: '第 1 步 · 复制写好的提示词'},
+	step2: {C: Step2Scene, chapter: '第 2 步 · 粘贴给 AI 编程助手'},
+	step3: {C: ReadyScene, chapter: '第 3 步 · 客户授权，流水进系统'},
+	cta: {C: EndScene},
 };
 
 void CodexScene;
@@ -86,8 +96,8 @@ const Bgm: React.FC = () => {
 	);
 };
 
-export const Main: React.FC<{variant: 'A' | 'B'}> = ({variant}) => {
-	const SCENES = variant === 'A' ? SCENES_A : SCENES_B;
+export const Main: React.FC<{variant: 'A' | 'B' | 'H'}> = ({variant}) => {
+	const SCENES = variant === 'A' ? SCENES_A : variant === 'B' ? SCENES_B : SCENES_H;
 	let n = 0;
 	return (
 		<AbsoluteFill style={{background: C.paper}}>
@@ -121,15 +131,15 @@ export const Main: React.FC<{variant: 'A' | 'B'}> = ({variant}) => {
 const Cover: React.FC = () => (
 	<AbsoluteFill>
 		<FontFaces />
-		<HookCover />
+		<HowToCover still />
 	</AbsoluteFill>
 );
 
 const DUR = Math.round(TL.duration * FPS) + TAIL;
 export const RemotionRoot: React.FC = () => (
 	<>
-		<Composition id="PromoFull" component={Main} defaultProps={{variant: 'A' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
-		<Composition id="PromoMix" component={Main} defaultProps={{variant: 'B' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
+		{/* A/B 两版（PromoFull / PromoMix）用的是 audio/promoAB 那条配音，切回那条 timeline 才能看；当前 timeline 是教程版 */}
+		<Composition id="PromoHowTo" component={Main} defaultProps={{variant: 'H' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
 		<Still id="Cover" component={Cover} width={W} height={H} />
 	</>
 );
