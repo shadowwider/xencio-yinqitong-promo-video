@@ -1,6 +1,7 @@
-> **本分支 `crm-access-promo`：营销短版（约 45 秒）**，给 ERP / SaaS 厂商看。结构：3 秒钩子（新）→ Codex 接入演示 → 电脑/手机签约页 → 流水进系统 → 搜索银企通。
-> 新配音只有钩子句和 Codex 开场句（zh-cn-techagent-1 女声），其余句子直接复用主线终版录音，整体 1.08 倍速（不变调）。
-> 改文案：编辑 `script/narration.json` → `GEMINI_TTS_KEY=… WHISPER_PY=… TEMPO=1.08 python3 scripts/promo_splice.py --tts` → `npm run render`（输出 `out/yinqitong-promo.mp4`）。
+> **本分支 `crm-access-promo`：营销短版（约 43 秒），给 ERP / SaaS / CRM 厂商看，两个版本对比：**
+> - `PromoFull`（A 版，全新画面）和 `PromoMix`（B 版：开头钩子/痛点/转折和结尾同 A，中间复用原版 Codex 演示与电脑/手机签约页，用 `lib.tsx` 的 `Remap` 按新旁白重排时间）。
+> - 两版共用同一条配音（zh-cn-techagent-1 女声整稿一条），场景代码在 `src/promo/`，入口在 `src/Root.tsx` 的 `SCENES_A / SCENES_B`。
+> - 出片：`npm run render:a` → `out/promo-A.mp4`，`npm run render:b` → `out/promo-B.mp4`。改文案：编辑 `script/narration.json` → `GEMINI_TTS_KEY=… VOICE=zh-cn-techagent-1 python3 scripts/voice.py`。
 
 # xencio-yinqitong-promo-video
 
