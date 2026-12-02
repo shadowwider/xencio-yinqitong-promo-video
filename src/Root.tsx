@@ -2,37 +2,12 @@ import React from 'react';
 import {AbsoluteFill, Audio, Composition, Img, Sequence, Still, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, FPS, FontFaces, H, SceneProvider, TL, W, lerp} from './lib';
 import {Subtitles} from './Subtitles';
-import {CodexScene} from './scenes/CodexScene';
-import {Result} from './scenes/Result';
 import {EndScene} from './scenes/Vision';
-import {HookIsland} from './promo/HookIsland';
-import {WallScene} from './promo/WallScene';
-import {PromoReveal} from './promo/PromoReveal';
-import {DevScene} from './promo/DevScene';
 import {ReadyScene} from './promo/ReadyScene';
-import {MixDev} from './promo/MixDev';
-import {MixReady} from './promo/MixReady';
 import {HowToCover, HowToHook, Step1Scene} from './promo/HowTo';
 import {Step2Codex} from './promo/Step2Codex';
 
 type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
-
-/** A 版（PromoFull）：整稿重写，全部新画面 */
-const SCENES_A: SceneMap = {
-	hook: {C: HookIsland},
-	wall: {C: WallScene, chapter: '为什么接不进来'},
-	reveal: {C: PromoReveal, chapter: '银企通：接一次'},
-	dev: {C: DevScene, chapter: '接入：文档 + AI 编程助手'},
-	ready: {C: ReadyScene, chapter: '签约页现成 · 流水自动进'},
-	cta: {C: EndScene},
-};
-
-/** B 版（PromoMix）：开头结尾同 A，中间复用原版的 Codex 演示和电脑/手机签约页（按新旁白重排时间） */
-const SCENES_B: SceneMap = {
-	...SCENES_A,
-	dev: {C: MixDev, chapter: '接入：文档 + AI 编程助手'},
-	ready: {C: MixReady, chapter: '签约页现成 · 流水自动进'},
-};
 
 /** 教程短版（PromoHowTo）：三步把银行流水接进 ERP。第三步复用 A 版的 ReadyScene */
 const SCENES_H: SceneMap = {
@@ -43,8 +18,6 @@ const SCENES_H: SceneMap = {
 	cta: {C: EndScene},
 };
 
-void CodexScene;
-void Result;
 
 const TRANS = 10; // 转场帧数
 const TAIL = 30; // 片尾在最后一句后多停的帧数
@@ -97,8 +70,8 @@ const Bgm: React.FC = () => {
 	);
 };
 
-export const Main: React.FC<{variant: 'A' | 'B' | 'H'}> = ({variant}) => {
-	const SCENES = variant === 'A' ? SCENES_A : variant === 'B' ? SCENES_B : SCENES_H;
+export const Main: React.FC = () => {
+	const SCENES = SCENES_H;
 	let n = 0;
 	return (
 		<AbsoluteFill style={{background: C.paper}}>
@@ -139,8 +112,7 @@ const Cover: React.FC = () => (
 const DUR = Math.round(TL.duration * FPS) + TAIL;
 export const RemotionRoot: React.FC = () => (
 	<>
-		{/* A/B 两版（PromoFull / PromoMix）用的是 audio/promoAB 那条配音，切回那条 timeline 才能看；当前 timeline 是教程版 */}
-		<Composition id="PromoHowTo" component={Main} defaultProps={{variant: 'H' as const}} durationInFrames={DUR} fps={FPS} width={W} height={H} />
+		<Composition id="PromoHowTo" component={Main} durationInFrames={DUR} fps={FPS} width={W} height={H} />
 		<Still id="Cover" component={Cover} width={W} height={H} />
 	</>
 );

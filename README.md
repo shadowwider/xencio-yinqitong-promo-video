@@ -1,7 +1,7 @@
-> **本分支 `crm-access-promo`：营销短版（约 43 秒），给 ERP / SaaS / CRM 厂商看，两个版本对比：**
-> - `PromoFull`（A 版，全新画面）和 `PromoMix`（B 版：开头钩子/痛点/转折和结尾同 A，中间复用原版 Codex 演示与电脑/手机签约页，用 `lib.tsx` 的 `Remap` 按新旁白重排时间）。
-> - 两版共用同一条配音（zh-cn-techagent-1 女声整稿一条），场景代码在 `src/promo/`，入口在 `src/Root.tsx` 的 `SCENES_A / SCENES_B`。
-> - 出片：`npm run render:a` → `out/promo-A.mp4`，`npm run render:b` → `out/promo-B.mp4`。改文案：编辑 `script/narration.json` → `GEMINI_TTS_KEY=… VOICE=zh-cn-techagent-1 python3 scripts/voice.py`。
+> **本分支 `crm-access-promo`：教程营销短版（约 30 秒），给 ERP / SaaS 厂商看**：「三步，把银行流水接进你的 ERP」——复制写好的提示词 → 粘贴进 Codex（只以 Codex 为例）→ 客户授权、流水自动进系统。
+> - 合成 `PromoHowTo`，场景在 `src/promo/`（`HowTo.tsx` 首页与第 1 步、`Step2Codex.tsx` 第 2 步、`ReadyScene.tsx` 第 3 步），片尾复用 `src/scenes/Vision.tsx` 的 `EndScene`。
+> - 出片：`npm run render` → `out/promo-howto.mp4`；封面：`npx remotion still Cover out/cover-howto.png`。
+> - 改文案：编辑 `script/narration.json` → `GEMINI_TTS_KEY=… VOICE=zh-cn-techagent-1 python3 scripts/voice.py`（整稿女声）→ `npm run render`。
 
 # xencio-yinqitong-promo-video
 
