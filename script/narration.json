@@ -1,0 +1,90 @@
+{
+  "_说明": "改文案只改这里：每个场景的 lines 是一句句旁白（也是字幕）。<short pause> 是停顿标签，不会出现在字幕里。改完运行 npm run voice 重新配音，再 npm run render 出片；或直接 npm run build 一条命令全部重做。",
+  "scenes": [
+    {
+      "id": "hook",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; a gripping hook: urgent and punchy on the first line, then knowing and relatable, like calling out the viewer's exact pain point",
+      "lines": [
+        "这个功能你再不做，客户可能就跟别人走了。",
+        "做软件的老板，你一定被客户问过这句话：",
+        "能不能直接把银行流水接进来？",
+        "财务每天登网银、插U盾、导Excel，",
+        "再一笔一笔，贴进你的系统。",
+        "你知道这个需求很值钱，但你就是做不了。"
+      ]
+    },
+    {
+      "id": "pain",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; storytelling with a little exasperation, painting how slow and costly the old way is, rhythmic on the listed steps",
+      "lines": [
+        "为什么？因为过去只有一条路：一家一家银行去谈。",
+        "签协议、走审批、架前置机、拉专线。",
+        "客户用这家银行，你接一遍；客户又开了一个户，你再接一遍。",
+        "周期长，成本高，很多产品干脆就不做了。"
+      ]
+    },
+    {
+      "id": "reveal",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; a proud, exciting product reveal: build anticipation, then land the brand name 银企通 clearly and powerfully; then explain with clear, easy confidence",
+      "lines": [
+        "现在，有个更聪明的办法，叫 <short pause> 银企通。",
+        "用过大模型的都知道 API 中转站：一个 Key，各家模型随便调。",
+        "银企通干的就是这件事，只不过换成了银行。",
+        "各家银行的协议，它在后台统一接好，对你只开放一套 API。",
+        "接一次，15 家主流银行全通了。"
+      ]
+    },
+    {
+      "id": "values",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; crisp and punchy, counting out three selling points with conviction, each number landed firmly",
+      "lines": [
+        "对你来说，变化就三点。",
+        "第一，接一次，ERP、OA、TMS，所有业务系统都能用。",
+        "第二，客户授权银行账户之后，流水秒级进入你的系统。",
+        "第三，成本，远低于一家一家去对接。"
+      ]
+    },
+    {
+      "id": "boss",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; playful and knowing, a little wink to the boss, light and quick",
+      "lines": [
+        "所以老板要做的，就一件事：把这个，转给技术。"
+      ]
+    },
+    {
+      "id": "codex",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; brisk and fascinated, narrating a live demo as it happens, impressed by how fast it goes",
+      "lines": [
+        "那技术要折腾多久？一杯咖啡的功夫。我们以 Codex 为例，演示一下。",
+        "程序员就说了几句话：照着银企通的沙盒文档，把银行流水接进我们的 ERP。",
+        "Codex 自己去读文档：新建客户、生成签约链接、查签约状态、拉流水。",
+        "写代码、连沙盒、返回 200，一条链路跑通。"
+      ]
+    },
+    {
+      "id": "result",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; satisfied and impressed, showing off how effortless it is for the customer, upbeat and reassuring",
+      "lines": [
+        "回到系统里，客户点一下「授权银行账户」，签约页面直接就打开了。",
+        "电脑上点，就在电脑上签；",
+        "手机上点，就在手机上签。客户企业自己授权，三分钟就签好银行。",
+        "这个签约页面，银企通也替你做好了。",
+        "银行流水就自己流进来了：记账日期、对方户名、收支金额、余额，一条不落。"
+      ]
+    },
+    {
+      "id": "vision",
+      "style": "Energetic Chinese short-video product promo voice-over (Douyin/Bilibili ad), speaking straight to software company owners, bright, confident, fast-paced and persuasive; thoughtful at first, then rising to an inspiring, powerful close and a clear, friendly call to action",
+      "lines": [
+        "而且这件事，比你想的更大。",
+        "不管是企业系统还是 AI，最缺的一块上下文，就是银行流水。",
+        "就像天眼查之于工商信息，银企通，要做流水这一层的基础设施。",
+        "想让你的软件也接上银行？搜索银企通，沙盒免费试用。"
+      ]
+    }
+  ],
+  "_holds": {
+    "_说明": "对齐后在这些句子后面额外插入的静音秒数（给画面留停留时间）",
+    "现在，有个更聪明的办法，叫 银企通。": 1.4
+  }
+}

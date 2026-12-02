@@ -1,0 +1,20 @@
+{
+ "YQT VO A": {
+  "id": "voice_k9sm3jpp7yrl",
+  "language_code": "zh-CN",
+  "gender": "male",
+  "description": "A charismatic Chinese voice-over artist in his early 30s, the voice of a hugely popular tech-explainer video channel: a bright, warm, slightly husky baritone with flawless standard Mandarin, quick witty conversational delivery, vivid dynamics and infectious energy."
+ },
+ "YQT VO B": {
+  "id": "voice_jryphh3h6cpw",
+  "language_code": "zh-CN",
+  "gender": "male",
+  "description": "A charismatic Chinese voice-over artist in his mid-30s, the voice of premium brand and product launch films: a rich, magnetic baritone with bright forward resonance and flawless standard Mandarin, delivered with full breath support, vivid dynamics and inspiring conviction."
+ },
+ "YQT VO C": {
+  "id": "voice_ed0z7ti7hlkc",
+  "language_code": "zh-CN",
+  "gender": "female",
+  "description": "A polished Chinese voice-over artist in her early 30s, the voice of premium tech brand films: a clear, bright and warm voice with flawless standard Mandarin, delivered with confident energy and crisp articulation."
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "xencio-yinqitong-promo-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "voice": "python3 scripts/voice.py",
+    "align": "python3 scripts/voice.py --align-only",
+    "sfx": "${PYTHON:-python3} scripts/sfx.py 140",
+    "render": "remotion render YinQiTong out/raw.mp4 --codec h264 --crf 18 --audio-codec aac --audio-bitrate 192k && ffmpeg -y -loglevel error -i out/raw.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 -c:a aac -b:a 192k -movflags +faststart out/yinqitong.mp4 && rm out/raw.mp4 && echo 'DONE -> out/yinqitong.mp4'",
+    "build": "npm run voice && npm run sfx && npm run render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.545",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.545",
+    "typescript": "^7.0.2"
+  }
+}
