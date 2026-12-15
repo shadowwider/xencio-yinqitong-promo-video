@@ -51,10 +51,11 @@ export const CodexApp: React.FC<{
 	running?: boolean;
 	changes?: string | null;
 	threadTitle: string;
+	appName?: string; // 侧栏左上角的名字
 	scroll?: number;
 	style?: React.CSSProperties;
 	filesPill?: React.ReactNode;
-}> = ({children, composer, running, changes, threadTitle, scroll = 0, style, filesPill}) => (
+}> = ({appName = 'Codex', children, composer, running, changes, threadTitle, scroll = 0, style, filesPill}) => (
 	<div
 		style={{
 			position: 'absolute',
@@ -101,7 +102,7 @@ export const CodexApp: React.FC<{
 			{/* 侧边栏 */}
 			<div style={{width: 300, background: side, borderRight: '1px solid #262626', paddingTop: 8}}>
 				<div style={{display: 'flex', alignItems: 'center', padding: '6px 20px 14px', gap: 8}}>
-					<span style={{fontSize: 21, fontWeight: 700}}>Codex</span>
+					<span style={{fontSize: 21, fontWeight: 700}}>{appName}</span>
 					<Icon n="chev" s={14} c="#aaa" />
 					<div style={{flex: 1}} />
 					<Icon n="bell" s={18} c="#aaa" />

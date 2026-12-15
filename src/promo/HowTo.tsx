@@ -1,68 +1,79 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {C, Camera, Cursor, FONT_MONO, FONT_UI, Icon, Marker, Paper, Pop, Sfx, easeInOut, lerp, useScene, useSpring} from '../lib';
-import {BrandLogo} from '../brand';
+import {BANKS15, BankChip, BrandLogo} from '../brand';
 import {BTN, CODE, DocsPage, ED_H, ED_W, Editor, MAIN_X, OUT, SEGOE, TITLE_H, BAR_H, WIN_H, WIN_W} from './DevScene';
 
 /**
- * 教程短版（PromoHowTo）：「三步，把银行流水接进你的 ERP」
+ * 教程短版（PromoHowTo）：「15 家主流银行直接连，3 步接进你的 ERP」
  * hook → step1 复制写好的提示词 → step2 粘贴给 AI 编程助手 → step3 客户授权、流水进系统（ReadyScene）→ cta
  */
 
 // ================= hook =================
-const STEPS = ['复制提示词', '粘贴给 Codex', '客户授权'];
-
-/** 首页 / 封面：标签「只需 3 步」→ 两行大标题 → 1-2-3 步骤轨道（第 0 帧就是完整封面） */
-export const HowToCover: React.FC<{stepAt?: number; still?: boolean}> = ({stepAt = 0, still}) => {
+/**
+ * 首页 / 封面：「15 家主流银行 直接连」+ 15 家银行墙 + 「3 步，接进你的 ERP」。
+ * 第 0 帧就是完整信息；随后 15 家按旁白逐家点亮打勾，allAt 时全部连通。still = 封面（全部已点亮）。
+ */
+export const HowToCover: React.FC<{litAt?: number; allAt?: number; still?: boolean}> = ({litAt = 0, allAt = 30, still}) => {
 	const frame = useCurrentFrame();
 	const f = still ? 9999 : frame;
-	const t = still ? 0 : frame;
-	const gap = 7;
-	const fill = (i: number) => (still ? 1 : lerp(f, stepAt + i * gap, stepAt + i * gap + 6, 0, 1));
-	const track = still ? 1 : lerp(f, stepAt, stepAt + gap * 2 + 6, 0, 1, easeInOut);
-	const CX = [210, 540, 870];
+	const step = (allAt - litAt) / BANKS15.length;
+	const at = (i: number) => Math.round(litAt + i * step);
+	const done = lerp(f, allAt, allAt + 8, 0, 1);
+	const bump = still ? 0 : Math.sin(Math.PI * done);
+	const cw = 304;
+	const ch = 108;
+	const gap = 16;
+	const x0 = (1080 - cw * 3 - gap * 2) / 2;
+	// 内容放在 Paper 外面，避免暗角把两侧的银行卡片压灰
 	return (
-		<Paper dark>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 300, display: 'flex', justifyContent: 'center'}}>
-				<BrandLogo white w={360} />
+		<>
+			<Paper dark />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 246, display: 'flex', justifyContent: 'center'}}>
+				<BrandLogo white w={300} />
 			</div>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700, transform: `scale(${1 + t * 0.0008})`}}>
-				<div style={{display: 'inline-flex', alignItems: 'center', gap: 22, fontSize: 44, color: C.marker, letterSpacing: 6}}>
-					<span style={{width: 70, height: 3, background: 'rgba(60,245,154,.6)'}} />
-					接入教程 · 只需 3 步
-					<span style={{width: 70, height: 3, background: 'rgba(60,245,154,.6)'}} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 338, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700, color: '#fff', whiteSpace: 'nowrap'}}>
+				<div style={{display: 'flex', justifyContent: 'center', alignItems: 'baseline', gap: 20}}>
+					<span style={{fontFamily: SEGOE, fontSize: 250, lineHeight: 1, letterSpacing: -8, color: C.marker, textShadow: `0 0 ${50 + 50 * bump}px rgba(60,245,154,.45)`, display: 'inline-block', transform: `scale(${1 + 0.07 * bump})`}}>15</span>
+					<span style={{fontSize: 118, letterSpacing: 2}}>家主流银行</span>
 				</div>
-				<div style={{fontSize: 132, color: '#fff', marginTop: 34, letterSpacing: 4, lineHeight: 1.22}}>
-					把银行流水
-					<br />
-					接进你的 <span style={{color: C.marker}}>ERP</span>
+				<div style={{fontSize: 112, lineHeight: 1.2, marginTop: 2, letterSpacing: 4}}>
+					流水<span style={{color: '#062b17', background: C.marker, padding: '0 20px', marginLeft: 18, borderRadius: 14}}>直接连</span>
 				</div>
 			</div>
-			{/* 1-2-3 步骤轨道 */}
-			<div style={{position: 'absolute', left: 0, right: 0, top: 1000, height: 260, fontFamily: FONT_UI}}>
-				<div style={{position: 'absolute', left: CX[0], width: CX[2] - CX[0], top: 58, height: 6, borderRadius: 3, background: 'rgba(255,255,255,.14)'}} />
-				<div style={{position: 'absolute', left: CX[0], width: (CX[2] - CX[0]) * track, top: 58, height: 6, borderRadius: 3, background: C.marker}} />
-				{STEPS.map((s, i) => {
-					const p = fill(i);
+			{/* 15 家银行墙 */}
+			<div style={{position: 'absolute', left: 0, top: 806, fontFamily: FONT_UI}}>
+				{BANKS15.map((b, i) => {
+					const p = lerp(f, at(i), at(i) + 6, 0, 1);
+					const pulse = still ? 0 : Math.sin(Math.PI * p);
 					return (
-						<div key={s} style={{position: 'absolute', left: CX[i] - 150, width: 300, top: 0, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-							<div style={{width: 122, height: 122, borderRadius: 61, display: 'grid', placeItems: 'center', background: p > 0.5 ? C.marker : C.dark, boxShadow: `0 0 0 5px ${p > 0.5 ? C.marker : 'rgba(255,255,255,.3)'}, 0 0 ${50 * p}px rgba(60,245,154,${0.45 * p})`, transform: `scale(${1 + 0.18 * Math.sin(Math.PI * p)})`, fontFamily: SEGOE, fontSize: 64, fontWeight: 700, color: p > 0.5 ? '#062b17' : '#fff'}}>
-								{i + 1}
+						<div key={b.code} style={{position: 'absolute', left: x0 + (i % 3) * (cw + gap), top: Math.floor(i / 3) * (ch + gap), transform: `scale(${1 + 0.07 * pulse + 0.03 * bump})`}}>
+							<BankChip name={b.name} w={cw} h={ch} fs={38} style={{boxShadow: `0 0 0 ${5 * p}px ${C.marker}, 0 0 ${34 * p}px rgba(60,245,154,${0.35 * p})`}} />
+							<div style={{position: 'absolute', right: -10, top: -12, width: 42, height: 42, borderRadius: 21, background: C.green, display: 'grid', placeItems: 'center', opacity: p, transform: `scale(${p})`}}>
+								<Icon n="check" s={28} c="#062b17" w={3.6} />
 							</div>
-							<div style={{marginTop: 26, fontSize: 44, fontWeight: 700, color: '#f2f2f2', whiteSpace: 'nowrap'}}>{s}</div>
 						</div>
 					);
 				})}
 			</div>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1446, textAlign: 'center', fontFamily: FONT_UI, fontWeight: 700}}>
+				<div style={{fontSize: 70, color: '#fff', letterSpacing: 2}}>
+					<span style={{color: C.marker}}>3 步</span>，接进你的 ERP
+				</div>
+				<div style={{fontSize: 36, color: '#b4bab6', marginTop: 14}}>客户线上签约 3 分钟左右 · 无需前置机</div>
+			</div>
 			{!still && <Sfx at={0} s="impact" v={0.6} />}
-			{!still && STEPS.map((_, i) => <Sfx key={i} at={stepAt + i * gap} s="pop" v={0.35} />)}
-		</Paper>
+			{!still && BANKS15.map((b, i) => <Sfx key={b.code} at={at(i)} s="pop" v={0.18} />)}
+			{!still && <Sfx at={allAt} s="ding" v={0.5} />}
+		</>
 	);
 };
 
 export const HowToHook: React.FC = () => {
 	const {L, E} = useScene();
-	return <HowToCover stepAt={L(0) + Math.round((E(0) - L(0)) * 0.3)} />;
+	const s = E(0) - L(0);
+	// 「15 家主流银行」时逐家点亮，「全通了」时全部连通
+	return <HowToCover litAt={L(0) + Math.round(s * 0.25)} allAt={L(0) + Math.round(s * 0.8)} />;
 };
 
 // ================= step1：复制写好的提示词 =================

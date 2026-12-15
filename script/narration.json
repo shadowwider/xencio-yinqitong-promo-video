@@ -3,30 +3,29 @@
   "scenes": [
     {
       "id": "hook",
-      "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; punchy opening that promises a quick answer, firm landing on 三步",
+      "style": "One single young Chinese woman narrates the whole video: the same bright, clear, warm female voice, same pitch and timbre from the first word to the last; Chinese short-video tutorial voice-over, confident, brisk and natural, clear articulation; a light, friendly question, then a quick confident answer, stress 15 家 and 直接连",
       "lines": [
-        "三步，把银行流水接进你的 ERP。"
+        "客户要接银行？15 家主流银行，直接连。"
       ]
     },
     {
       "id": "step1",
-      "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; brisk step narration, a little proud on 写好了 and 不用自己敲",
+      "style": "One single young Chinese woman narrates the whole video: the same bright, clear, warm female voice, same pitch and timbre from the first word to the last; Chinese short-video tutorial voice-over, confident, brisk and natural, clear articulation; stress 写好的",
       "lines": [
         "第一步：打开银企通文档，复制写好的接入提示词。"
       ]
     },
     {
       "id": "step2",
-      "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; quick and easy, lightly impressed, stress 10 到 30 分钟",
+      "style": "One single young Chinese woman narrates the whole video: the same bright, clear, warm female voice, same pitch and timbre from the first word to the last; Chinese short-video tutorial voice-over, confident, brisk and natural, clear articulation; playful and relaxed on 你还没来得及催, then a light satisfied landing on 就接好了",
       "lines": [
-        "第二步：粘贴给 AI 编程助手，比如 Codex。",
-        "接口、参数、签约流程，提示词里全写好了，不用自己敲。",
-        "Codex 自己读文档、写代码，10 到 30 分钟，完成 API 接入。"
+        "第二步：粘贴给你的 AI Agent，比如 Codex。",
+        "它自己读文档、写代码，你还没来得及催，就接好了。"
       ]
     },
     {
       "id": "step3",
-      "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; satisfied and reassuring, a small smile on 点一下",
+      "style": "One single young Chinese woman narrates the whole video: the same bright, clear, warm female voice, same pitch and timbre from the first word to the last; Chinese short-video tutorial voice-over, confident, brisk and natural, clear articulation; satisfied, stress 点一下",
       "lines": [
         "第三步：客户点一下授权，电脑手机都能签；",
         "银行流水，自动进你的系统。"
@@ -34,7 +33,7 @@
     },
     {
       "id": "cta",
-      "style": "Chinese short-video tutorial voice-over (Douyin/Bilibili 'how-to' ad) speaking straight to ERP/SaaS developers and product owners; bright, confident, fast-paced and efficient, like a friend showing a shortcut; warm, clear call to action, slightly slower so 银企通 and 免费 are unmistakable",
+      "style": "One single young Chinese woman narrates the whole video: the same bright, clear, warm female voice, same pitch and timbre from the first word to the last; Chinese short-video tutorial voice-over, confident, brisk and natural, clear articulation; say 搜索 and 银企通 very clearly",
       "lines": [
         "搜索银企通，免费沙盒试用。"
       ]
@@ -42,6 +41,6 @@
   ],
   "_holds": {
     "_说明": "对齐后在这些句子后面额外插入的静音秒数",
-    "Codex 自己读文档、写代码，10 到 30 分钟，完成 API 接入。": 0.3
+    "它自己读文档、写代码，你还没来得及催，就接好了。": 0.3
   }
 }

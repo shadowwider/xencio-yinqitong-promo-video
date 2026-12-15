@@ -9,11 +9,11 @@ import {Step2Codex} from './promo/Step2Codex';
 
 type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
 
-/** 教程短版（PromoHowTo）：三步把银行流水接进 ERP。第三步复用 A 版的 ReadyScene */
+/** 教程短版（PromoHowTo）：15 家主流银行直接连，三步接进 ERP。第三步复用 A 版的 ReadyScene */
 const SCENES_H: SceneMap = {
 	hook: {C: HowToHook},
 	step1: {C: Step1Scene, chapter: '第 1 步 · 复制写好的提示词'},
-	step2: {C: Step2Codex, chapter: '第 2 步 · 粘贴进 Codex'},
+	step2: {C: Step2Codex, chapter: '第 2 步 · 交给 AI Agent'},
 	step3: {C: ReadyScene, chapter: '第 3 步 · 客户授权，流水进系统'},
 	cta: {C: EndScene},
 };
