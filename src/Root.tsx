@@ -2,20 +2,20 @@ import React from 'react';
 import {AbsoluteFill, Audio, Composition, Img, Sequence, Still, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {C, FONT_UI, FPS, FontFaces, H, SceneProvider, TL, W, lerp} from './lib';
 import {Subtitles} from './Subtitles';
-import {EndScene} from './scenes/Vision';
 import {ReadyScene} from './promo/ReadyScene';
 import {HowToCover, HowToHook, Step1Scene} from './promo/HowTo';
 import {Step2Codex} from './promo/Step2Codex';
+import {CtaScene} from './promo/CtaScene';
 
 type SceneMap = Record<string, {C: React.FC; chapter?: string}>;
 
-/** 教程短版（PromoHowTo）：15 家主流银行直接连，三步接进 ERP。第三步复用 A 版的 ReadyScene */
+/** 教程短版（PromoHowTo）：15 家主流银行直接连，三步接进 ERP。第三步复用 A 版的 ReadyScene，片尾 CtaScene：打开 go.nexbankapi.com 免费沙盒试用 */
 const SCENES_H: SceneMap = {
 	hook: {C: HowToHook},
 	step1: {C: Step1Scene, chapter: '第 1 步 · 复制写好的提示词'},
 	step2: {C: Step2Codex, chapter: '第 2 步 · 交给 AI Agent'},
 	step3: {C: ReadyScene, chapter: '第 3 步 · 客户授权，流水进系统'},
-	cta: {C: EndScene},
+	cta: {C: CtaScene},
 };
 
 
@@ -110,6 +110,7 @@ const Cover: React.FC = () => (
 );
 
 const DUR = Math.round(TL.duration * FPS) + TAIL;
+
 export const RemotionRoot: React.FC = () => (
 	<>
 		<Composition id="PromoHowTo" component={Main} durationInFrames={DUR} fps={FPS} width={W} height={H} />

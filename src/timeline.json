@@ -1,5 +1,5 @@
 {
- "duration": 26.69,
+ "duration": 28.775,
  "scenes": [
   {
    "id": "hook",
@@ -63,13 +63,14 @@
    "id": "cta",
    "lines": [
     {
-     "text": "搜索银企通，免费沙盒试用。",
+     "text": "打开 go.nexbankapi.com，免费沙盒试用。",
      "start": 24.48,
-     "end": 26.66
+     "end": 28.646,
+     "src": "fix"
     }
    ],
    "start": 24.33,
-   "end": 26.69
+   "end": 28.775
   }
  ]
 }

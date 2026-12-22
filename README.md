@@ -1,5 +1,5 @@
-> **本分支 `crm-access-promo`：教程营销短版（约 30 秒），给 ERP / SaaS 厂商看**：开头 3 秒先亮出 15 家可直连的银行，再讲三步——复制写好的提示词 → 交给 AI Agent（全片只提一次 Codex，作为例子）→ 客户授权、流水自动进系统。
-> - 合成 `PromoHowTo`，场景在 `src/promo/`（`HowTo.tsx` 首页与第 1 步、`Step2Codex.tsx` 第 2 步、`ReadyScene.tsx` 第 3 步），片尾复用 `src/scenes/Vision.tsx` 的 `EndScene`。
+> **本分支 `crm-access-promo`：教程营销短版（约 30 秒），给 ERP / SaaS 厂商看**：开头 3 秒先亮出 15 家可直连的银行，再讲三步——复制写好的提示词 → 交给 AI Agent（全片只提一次 Codex，作为例子）→ 客户授权、流水自动进系统；片尾在浏览器地址栏打出 `go.nexbankapi.com`，打开官网页面（「打开 go.nexbankapi.com，免费沙盒试用」）。
+> - 合成 `PromoHowTo`，场景在 `src/promo/`（`HowTo.tsx` 首页与第 1 步、`Step2Codex.tsx` 第 2 步、`ReadyScene.tsx` 第 3 步），片尾是 `CtaScene.tsx`，用的官网登录页截图在 `public/site/`（2026-12-22 取自 go.nexbankapi.com 手机版）。
 > - 出片：`npm run render` → `out/promo-howto.mp4`；封面：`npx remotion still Cover out/cover-howto.png`。
 > - 改文案：编辑 `script/narration.json` → `GEMINI_TTS_KEY=… VOICE=zh-cn-techagent-1 python3 scripts/voice.py`（整稿女声）→ `npm run render`。
 
